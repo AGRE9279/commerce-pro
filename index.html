@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commerce Pro</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d6e5a">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* Commerce Pro : caisse, stock, crédits clients, dépenses et bénéfice pour tous les commerces.
+   Couleurs : vert sapin (marque), orange (action), rouge (alerte). Police Archivo. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#9a9a9a);--line:light-dark(#e2e2e2,#2b2b2b);--soft:light-dark(#f4f6f5,#171a19);--red:#d7192f;--brand:#0d6e5a;--brand2:light-dark(#e3f3ee,#10231e);--accent:#ff8a00;--brandT:light-dark(#0d6e5a,#5fd3b5);--warm:light-dark(#fff4e5,#1e170c)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(16px,3vw,36px) max(4vw,14px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(24px,4vw,38px);line-height:1.05;margin:0;font-weight:800;font-stretch:112%}
+h2{font-size:clamp(21px,3vw,28px);line-height:1.1;margin:0 0 14px;font-weight:800;font-stretch:112%;color:var(--brandT)}
+h3{font-size:17px;margin:18px 0 8px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-bottom:2px solid var(--ink);padding:9px 11px;min-height:44px;width:100%;border-radius:0}
+input[type=checkbox]{width:22px;min-height:22px;height:22px;vertical-align:middle;margin:0 8px 0 0}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+button{min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);cursor:pointer;font-weight:700;border-radius:4px}
+button.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+button.org{background:var(--accent);border-color:var(--accent);color:#111}
+button.red{background:var(--red);border-color:var(--red);color:#fff}
+button.wa{background:#1fa855;border-color:#1fa855;color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+.sm{min-height:36px;padding:0 10px;border-width:1px;font-weight:600;font-size:14px}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+label.ck{display:flex;align-items:center;color:var(--ink);font-size:15px;margin:6px 0 14px}
+.f{margin-bottom:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.msg{min-height:1.4em;font-weight:600;margin:8px 0 0}.msg.err{color:var(--red)}
+.mut{color:var(--mut);font-size:14px}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.neg{color:var(--red);font-weight:700}.pos{color:var(--brandT);font-weight:700}
+.pend{font-size:12px;color:#c07000;font-weight:700}
+/* en-tête */
+header{background:var(--brand);color:#fff;border-top:8px solid var(--accent)}
+header .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+header .sub{color:#cfeee5;margin:2px 0 0;font-size:14px}
+header button{background:transparent;color:#fff;border-color:#fff}
+header select{background:#fff;color:#111;min-height:38px;width:auto;max-width:220px}
+.who{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.sync{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:999px;font-weight:600}
+.sync i{width:9px;height:9px;border-radius:50%;background:#7ef0b9}.sync.off i{background:var(--accent)}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:2px solid var(--brand);padding:0 max(4vw,14px);background:var(--brand2);scrollbar-width:thin}
+nav.tabs button{border:0;border-radius:6px 6px 0 0;background:transparent;color:var(--brandT);min-height:46px;white-space:nowrap;flex:none}
+nav.tabs button[aria-selected=true]{background:var(--brand);color:#fff}
+.abo{padding:10px max(4vw,14px);font-weight:600;background:#fff1dc;color:#5c3800;border-bottom:2px solid var(--accent)}
+.abo button{background:transparent;color:inherit;border-color:currentColor;margin-left:8px}
+.abo.exp{background:#ffe1e5;color:#8a0015;border-bottom-color:var(--red)}
+/* connexion */
+.login{max-width:460px;margin:0 auto}
+.seg{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}.seg button{flex:1}
+.seg button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+/* vendre */
+.pos-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);align-items:start}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chips button{min-height:36px;border-radius:999px;border-width:1px;font-weight:600;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.prod{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:10px;min-height:92px;border:1px solid var(--line);border-left:4px solid var(--brand);background:var(--soft);font-weight:600}
+.prod b{font-size:15px;line-height:1.2}.prod span{color:var(--brandT);font-weight:800;margin-top:auto}
+.prod small{color:var(--mut);font-weight:500;font-size:13px}
+.prod.bas{border-left-color:var(--red)}.prod.bas small{color:var(--red)}
+.panier{background:var(--soft);border:2px solid var(--brand);border-radius:8px;padding:16px;position:sticky;top:8px}
+.ligne{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.qte{display:flex;align-items:center;gap:4px}.qte input{width:70px;min-height:36px;text-align:center;padding:4px}
+.qte button{min-height:36px;width:36px;padding:0}
+.total{font-size:clamp(34px,5vw,52px);font-weight:800;font-stretch:120%;line-height:1;margin:12px 0;white-space:nowrap}
+.total small{font-size:.35em}
+.barmob{display:none}
+/* tableaux */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--brandT);font-weight:600;border-bottom:2px solid var(--brand);white-space:nowrap}
+thead tr{background:var(--brand2)}
+td.num,th.num{text-align:right}tfoot td{font-weight:800;border-top:2px solid var(--ink)}
+tr.bas td:first-child{border-left:4px solid var(--red)}
+.empty{color:var(--mut);padding:16px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin-bottom:20px}
+.cards div{padding:12px 14px;border-radius:6px;background:var(--c,var(--brand));color:#fff}
+.cards small{display:block;color:rgba(255,255,255,.88);font-size:14px}
+.cards strong{font-size:clamp(20px,2.6vw,28px);font-weight:800;font-stretch:110%;white-space:nowrap}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-bottom:14px}
+.toolbar>*{flex:0 1 auto}.toolbar input,.toolbar select{width:auto}
+.dnav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.dnav input{width:auto}
+.st{font-size:13px;font-weight:700;padding:2px 8px;border-radius:999px;display:inline-block;background:var(--brand2);color:var(--brandT)}
+.st.c{background:#ffe1e5;color:#b0001f}
+.formules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:12px 0}
+.formules>div{border:2px solid var(--line);border-radius:8px;padding:14px}
+.formules>div.on{border-color:var(--brand);background:var(--brand2)}
+.formules strong{font-size:24px;font-weight:800;display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px}
+dialog{border:0;border-radius:10px;padding:0;width:min(560px,94vw);max-height:92vh;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.dlg-h{display:flex;justify-content:space-between;align-items:center;background:var(--brand);color:#fff;padding:10px 16px}
+.dlg-h h3{margin:0}.dlg-h button{background:transparent;color:#fff;border-color:#fff}
+.dlg-b{padding:16px;overflow:auto;max-height:calc(92vh - 60px)}
+pre.recu{font:14px/1.45 ui-monospace,Consolas,monospace;background:var(--soft);padding:12px;white-space:pre-wrap;margin:0}
+@media(max-width:860px){.pos-grid{grid-template-columns:minmax(0,1fr)}.panier{position:static}
+ .barmob{display:flex;position:sticky;bottom:0;z-index:5;justify-content:space-between;align-items:center;gap:10px;background:var(--brand);color:#fff;padding:10px 14px;font-weight:800;margin:0 -14px}
+ .barmob button{background:var(--accent);border-color:var(--accent);color:#111}}
+@media(max-width:520px){.row3{grid-template-columns:1fr 1fr}.hide-s{display:none}}
+@media print{body *{visibility:hidden}#printZone,#printZone *{visibility:visible}#printZone{position:absolute;left:0;top:0;width:72mm}#printZone pre{background:none;font-size:12px}}
+</style>
+</head>
+<body>
+
+<!-- ============ CONNEXION ============ -->
+<div id="vLogin" hidden>
+  <header><div class="band wrap"><div><h1>Commerce Pro</h1><p class="sub">Caisse, stock, crédits clients et bénéfice, du petit commerce au grand magasin.</p></div></div></header>
+  <div class="band"><div class="login">
+    <div class="seg"><button id="segIn" aria-pressed="true">Se connecter</button><button id="segUp" aria-pressed="false">Créer mon commerce</button></div>
+    <form id="fIn">
+      <div class="f"><label for="inId">E-mail (propriétaire) ou identifiant (vendeur)</label><input id="inId" autocomplete="username" required></div>
+      <div class="f"><label for="inPw">Mot de passe ou code d'accès</label><input id="inPw" type="password" autocomplete="current-password" required></div>
+      <button class="pri" style="width:100%">Se connecter</button>
+    </form>
+    <form id="fUp" hidden>
+      <div class="f"><label for="upNom">Votre nom</label><input id="upNom" required></div>
+      <div class="f"><label for="upCom">Nom du commerce</label><input id="upCom" required placeholder="Ex. : Boutique Awa, Supermarché du Plateau"></div>
+      <div class="f"><label for="upMail">E-mail</label><input id="upMail" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="upPw">Mot de passe (8 caractères minimum)</label><input id="upPw" type="password" minlength="8" autocomplete="new-password" required></div>
+      <button class="pri" style="width:100%">Créer mon commerce : 30 jours d'essai gratuit</button>
+    </form>
+    <p id="mLogin" class="msg"></p>
+  </div></div>
+</div>
+
+<!-- ============ APPLI ============ -->
+<div id="vApp" hidden>
+  <header><div class="band wrap" style="padding-top:14px;padding-bottom:14px">
+    <div><h1 id="hNom">Commerce</h1><p class="sub" id="hSub"></p></div>
+    <div class="who">
+      <select id="comSel" aria-label="Choisir le commerce" hidden></select>
+      <span class="sync" id="sync"><i></i><span>En ligne</span></span>
+      <button class="sm" id="logout">Déconnexion</button>
+    </div>
+  </div></header>
+  <div class="abo" id="aboBar" hidden><div class="wrap" id="aboTxt"></div></div>
+  <nav class="tabs" id="tabs" role="tablist">
+    <button data-v="vendre" class="com">Vendre</button>
+    <button data-v="journal" class="com">Journal du jour</button>
+    <button data-v="stock" class="com">Stock</button>
+    <button data-v="clients" class="com">Clients et crédits</button>
+    <button data-v="depenses" class="com">Dépenses</button>
+    <button data-v="rapports" class="com own">Rapports et bénéfice</button>
+    <button data-v="reglages" class="com own">Réglages</button>
+    <button data-v="admin" class="adm" hidden>Administration</button>
+  </nav>
+
+  <!-- VENDRE -->
+  <section class="band" data-s="vendre"><div class="wrap pos-grid">
+    <div>
+      <input id="vq" placeholder="Rechercher un produit ou scanner un code-barres" aria-label="Rechercher un produit" autocomplete="off">
+      <div class="chips" id="vcats"></div>
+      <div class="prods" id="vprods"></div>
+    </div>
+    <div class="panier" id="panierBox">
+      <h2 style="margin-bottom:6px">Panier</h2>
+      <div id="vlignes"></div>
+      <div class="row2" style="margin-top:12px">
+        <div><label for="vrem">Remise (F)</label><input id="vrem" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+        <div><label for="vmode">Paiement</label><select id="vmode"><option value="especes">Espèces</option><option value="mobile">Mobile Money</option><option value="credit">Crédit (le client paie plus tard)</option></select></div>
+      </div>
+      <div class="row2" style="margin-top:10px">
+        <div><label for="vcli">Client</label><select id="vcli"></select></div>
+        <div><label for="vrecu" id="lrecu">Somme reçue (F)</label><input id="vrecu" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+      </div>
+      <div class="total" id="vtot">0 <small>F</small></div>
+      <p class="mut" id="vmonnaie"></p>
+      <div class="actions"><button class="pri" id="vok" style="flex:1">Valider la vente</button><button id="vvider">Vider</button></div>
+      <p id="mV" class="msg"></p>
+    </div>
+    <div class="barmob"><span id="vbar">0 article · 0 F</span><button id="vgo">Encaisser</button></div>
+  </div></section>
+
+  <!-- JOURNAL -->
+  <section class="band" data-s="journal" hidden><div class="wrap">
+    <div class="dnav"><button class="sm dprev" aria-label="Jour précédent">◀</button><input type="date" class="dinp" aria-label="Date"><button class="sm dnext" aria-label="Jour suivant">▶</button><button class="sm dtoday">Aujourd'hui</button></div>
+    <h2 id="jTitre">Journal</h2>
+    <div class="cards" id="jCards"></div>
+    <h3>Ventes</h3><div class="scroll" id="jVentes"></div>
+    <h3>Règlements de crédits</h3><div class="scroll" id="jRegl"></div>
+    <h3>Entrées de stock et pertes</h3><div class="scroll" id="jEntr"></div>
+    <p id="mJ" class="msg"></p>
+  </div></section>
+
+  <!-- STOCK -->
+  <section class="band" data-s="stock" hidden><div class="wrap">
+    <h2>Stock et produits</h2>
+    <div class="toolbar">
+      <input id="sq" placeholder="Rechercher" aria-label="Rechercher un produit">
+      <select id="sf" aria-label="Filtre"><option value="">Tous les produits</option><option value="bas">Stock bas ou épuisé</option><option value="inactif">Produits retirés</option></select>
+      <button class="pri own" id="sAdd">+ Nouveau produit</button>
+      <button class="own" id="sImp">Importer (Excel)</button>
+      <button id="sExp">Exporter (Excel)</button>
+      <input type="file" id="sFile" accept=".xlsx,.xls,.csv" hidden>
+    </div>
+    <p class="mut own" id="sValeur"></p>
+    <div class="scroll" id="sTable"></div>
+    <p id="mS" class="msg"></p>
+  </div></section>
+
+  <!-- CLIENTS -->
+  <section class="band" data-s="clients" hidden><div class="wrap">
+    <h2>Clients et crédits</h2>
+    <div class="cards" id="cCards"></div>
+    <form class="toolbar" id="cForm">
+      <div><label for="cNom">Nouveau client</label><input id="cNom" placeholder="Nom" required></div>
+      <div><label for="cTel">Téléphone</label><input id="cTel" placeholder="07 00 00 00 00" inputmode="tel"></div>
+      <button class="pri">Ajouter</button>
+    </form>
+    <div class="toolbar"><input id="cq" placeholder="Rechercher un client" aria-label="Rechercher un client"><label class="ck" style="margin:0"><input type="checkbox" id="cDus">Seulement ceux qui doivent</label></div>
+    <div class="scroll" id="cTable"></div>
+    <p id="mC" class="msg"></p>
+  </div></section>
+
+  <!-- DÉPENSES -->
+  <section class="band" data-s="depenses" hidden><div class="wrap">
+    <div class="dnav"><button class="sm dprev" aria-label="Jour précédent">◀</button><input type="date" class="dinp" aria-label="Date"><button class="sm dnext" aria-label="Jour suivant">▶</button><button class="sm dtoday">Aujourd'hui</button></div>
+    <div class="two">
+      <form id="dForm">
+        <h2>Nouvelle dépense</h2>
+        <div class="f"><label for="dLib">Libellé</label><input id="dLib" required placeholder="Ex. : facture CIE, transport marchandise"></div>
+        <div class="row2">
+          <div class="f"><label for="dCat">Catégorie</label><select id="dCat"></select></div>
+          <div class="f"><label for="dMt">Montant (F)</label><input id="dMt" type="number" min="1" inputmode="numeric" required></div>
+        </div>
+        <label class="ck"><input type="checkbox" id="dCaisse" checked>Payée avec l'argent de la caisse</label>
+        <button class="pri">Enregistrer la dépense</button>
+        <p class="mut">L'achat de marchandise ne se saisit pas ici : passez par Stock, bouton « Entrée ».</p>
+        <p id="mD" class="msg"></p>
+      </form>
+      <div><h2 id="dTitre">Dépenses du jour</h2><div class="scroll" id="dList"></div></div>
+    </div>
+  </div></section>
+
+  <!-- RAPPORTS -->
+  <section class="band" data-s="rapports" hidden><div class="wrap">
+    <h2>Rapports et bénéfice</h2>
+    <div class="toolbar">
+      <div><label for="rFrom">Du</label><input type="date" id="rFrom"></div>
+      <div><label for="rTo">Au</label><input type="date" id="rTo"></div>
+      <button class="pri" id="rGo">Afficher</button>
+      <button class="sm" data-per="j">Aujourd'hui</button><button class="sm" data-per="7">7 jours</button><button class="sm" data-per="m">Ce mois</button><button class="sm" data-per="mp">Mois dernier</button>
+      <button id="rXls">Exporter (Excel)</button>
+    </div>
+    <p id="mR" class="msg"></p>
+    <div id="rOut"></div>
+  </div></section>
+
+  <!-- RÉGLAGES -->
+  <section class="band" data-s="reglages" hidden><div class="wrap">
+    <div class="two">
+      <form id="gCom">
+        <h2>Mon commerce</h2>
+        <div class="f"><label for="gNom">Nom</label><input id="gNom" required></div>
+        <div class="row2"><div class="f"><label for="gTel">Téléphone</label><input id="gTel"></div><div class="f"><label for="gAdr">Adresse</label><input id="gAdr"></div></div>
+        <div class="f"><label for="gTicket">Message en bas du reçu</label><input id="gTicket" placeholder="Merci de votre visite !"></div>
+        <button class="pri">Enregistrer</button><p id="mG" class="msg"></p>
+        <h3>Mes commerces</h3>
+        <div id="gComs"></div>
+        <div class="toolbar" style="margin-top:8px"><input id="gNew" placeholder="Nom d'un autre magasin" aria-label="Nom du nouveau commerce"><button type="button" id="gNewBtn">Ajouter ce commerce</button></div>
+      </form>
+      <div>
+        <h2>Vendeurs</h2>
+        <p class="mut">Les vendeurs se connectent avec leur identifiant et leur code d'accès. Ils vendent, saisissent les dépenses et les entrées de stock, mais ne voient ni les prix d'achat ni les rapports.</p>
+        <div class="scroll" id="gVend"></div>
+        <form id="gVForm" style="margin-top:14px">
+          <h3>Nouveau vendeur</h3>
+          <div class="row3"><div class="f"><label for="vNom">Nom</label><input id="vNom" required></div><div class="f"><label for="vId">Identifiant</label><input id="vId" required placeholder="awa.k" autocapitalize="off"></div><div class="f"><label for="vPw">Code d'accès</label><input id="vPw" required minlength="6"></div></div>
+          <button class="pri">Créer le vendeur</button><p id="mVd" class="msg"></p>
+        </form>
+      </div>
+    </div>
+    <h2 style="margin-top:28px">Mon abonnement</h2>
+    <div id="gAbo"></div>
+  </div></section>
+
+  <!-- ADMIN -->
+  <section class="band" data-s="admin" hidden><div class="wrap">
+    <h2>Administration : clients de Commerce Pro</h2>
+    <div class="cards" id="aCards"></div>
+    <div class="scroll" id="aTable"></div>
+    <p id="mA" class="msg"></p>
+  </div></section>
+
+  <!-- AUCUN COMMERCE -->
+  <section class="band" data-s="creer" hidden><div class="wrap login">
+    <h2>Créer mon commerce</h2>
+    <p>Ce compte n'a pas encore de commerce dans Commerce Pro. Donnez-lui un nom pour commencer l'essai gratuit de 30 jours.</p>
+    <div class="f"><label for="nNom">Nom du commerce</label><input id="nNom"></div>
+    <button class="pri" id="nGo">Créer</button><p id="mN" class="msg"></p>
+  </div></section>
+</div>
+
+<dialog id="dlg"><div class="dlg-h"><h3 id="dlgT"></h3><button class="sm" id="dlgX">Fermer</button></div><div class="dlg-b" id="dlgB"></div></dialog>
+<div id="printZone" aria-hidden="true"></div>
+
+<script src="supabase.js"></script>
+<script src="xlsx.full.min.js"></script>
+<script src="app.js"></script>
+<script src="app2.js"></script>
+</body>
+</html>
