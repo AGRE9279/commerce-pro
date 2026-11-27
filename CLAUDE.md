@@ -6,6 +6,7 @@ Appli de gestion pour tous les commerces, du petit au grand (Côte d'Ivoire / Af
 - Appli web sans framework ni build : `index.html` (HTML + CSS), `app.js` (configuration, synchronisation, vente, journal), `app2.js` (stock, clients, dépenses, rapports, réglages, administration, démarrage).
 - PWA : `manifest.webmanifest`, `sw.js` (cache `commerce-pro-vN`, réseau d'abord ; incrémenter N à chaque changement).
 - Bibliothèques locales : `supabase.js` (supabase-js 2.49.4 UMD), `xlsx.full.min.js` (SheetJS 0.18.5).
+- En ligne : GitHub Pages, https://agre9279.github.io/commerce-pro/ (dépôt AGRE9279/commerce-pro, branche main, racine). Un push sur main met le site à jour.
 - En local : `lancer.bat` ou `node serveur.js` (port 8082). Python n'est pas installé sur ce PC.
 
 ## Serveur : Supabase, projet « agence-mobile-pro » (ref hpnunfiytwhwbipyihls)
