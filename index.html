@@ -12,7 +12,7 @@
 <style>
 /* Commerce Pro : caisse, stock, crédits clients, dépenses et bénéfice pour tous les commerces.
    Couleurs : vert sapin (marque), orange (action), rouge (alerte). Police Archivo. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#9a9a9a);--line:light-dark(#e2e2e2,#2b2b2b);--soft:light-dark(#f4f6f5,#171a19);--red:#d7192f;--brand:#0d6e5a;--brand2:light-dark(#e3f3ee,#10231e);--accent:#ff8a00;--brandT:light-dark(#0d6e5a,#5fd3b5);--warm:light-dark(#fff4e5,#1e170c)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#9a9a9a);--line:light-dark(#e2e2e2,#2b2b2b);--soft:light-dark(#f4f6f5,#171a19);--red:#d7192f;--brand:#0d6e5a;--brand2:light-dark(#e3f3ee,#10231e);--accent:#f5b400;--brandT:light-dark(#0d6e5a,#5fd3b5);--warm:light-dark(#fff4e5,#1e170c)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(16px,3vw,36px) max(4vw,14px)}
@@ -46,6 +46,11 @@ label.ck{display:flex;align-items:center;color:var(--ink);font-size:15px;margin:
 header{background:var(--brand);color:#fff;border-top:8px solid var(--accent)}
 header .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
 header .sub{color:#cfeee5;margin:2px 0 0;font-size:14px}
+.logoHead{background:#fff;border-top:8px solid var(--accent);border-bottom:1px solid #e3e3e3;text-align:center;padding:14px 14px 10px}
+.logoHead img{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
+.logoHead p{color:#0d6e5a;margin:6px 0 0;font-size:14px}
+.sym{width:44px;height:44px;border-radius:10px;background:#fff;padding:3px;flex:none}
+.hTit{display:flex;align-items:center;gap:12px}
 header button{background:transparent;color:#fff;border-color:#fff}
 header select{background:#fff;color:#111;min-height:38px;width:auto;max-width:220px}
 .who{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
@@ -118,7 +123,7 @@ pre.recu{font:14px/1.45 ui-monospace,Consolas,monospace;background:var(--soft);p
 
 <!-- ============ CONNEXION ============ -->
 <div id="vLogin" hidden>
-  <header><div class="band wrap"><div><h1>Commerce Pro</h1><p class="sub">Caisse, stock, crédits clients et bénéfice, du petit commerce au grand magasin.</p></div></div></header>
+  <header class="logoHead"><h1 hidden>Commerce Pro</h1><img src="logo.jpg" alt="Commerce Pro, gérez mieux, vendez plus, gagnez plus !" width="1000" height="267"><p>Caisse, stock, crédits clients et bénéfice, du petit commerce au grand magasin.</p></header>
   <div class="band"><div class="login">
     <div class="seg"><button id="segIn" aria-pressed="true">Se connecter</button><button id="segUp" aria-pressed="false">Créer mon commerce</button></div>
     <form id="fIn">
@@ -139,7 +144,7 @@ pre.recu{font:14px/1.45 ui-monospace,Consolas,monospace;background:var(--soft);p
 
 <!-- ============ PREMIÈRE CONNEXION : CHOIX DU MOT DE PASSE ============ -->
 <div id="vPw" hidden>
-  <header><div class="band wrap"><div><h1>Commerce Pro</h1><p class="sub">Bienvenue ! Choisissez votre mot de passe</p></div></div></header>
+  <header class="logoHead"><h1 hidden>Commerce Pro</h1><img src="logo.jpg" alt="Commerce Pro" width="1000" height="267"><p>Bienvenue ! Choisissez votre mot de passe</p></header>
   <div class="band"><div class="login">
     <p>Votre compte a été préparé par votre fournisseur avec un <b>mot de passe provisoire</b>. Choisissez maintenant votre propre mot de passe : vous serez <b>le seul à le connaître</b>.</p>
     <form id="fPw" novalidate>
@@ -155,7 +160,7 @@ pre.recu{font:14px/1.45 ui-monospace,Consolas,monospace;background:var(--soft);p
 <!-- ============ APPLI ============ -->
 <div id="vApp" hidden>
   <header><div class="band wrap" style="padding-top:14px;padding-bottom:14px">
-    <div><h1 id="hNom">Commerce</h1><p class="sub" id="hSub"></p></div>
+    <div class="hTit"><img class="sym" src="symbole.png" alt=""><div><h1 id="hNom">Commerce</h1><p class="sub" id="hSub"></p></div></div>
     <div class="who">
       <select id="comSel" aria-label="Choisir le commerce" hidden></select>
       <span class="sync" id="sync"><i></i><span>En ligne</span></span>
