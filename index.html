@@ -131,9 +131,24 @@ pre.recu{font:14px/1.45 ui-monospace,Consolas,monospace;background:var(--soft);p
       <div class="f"><label for="upCom">Nom du commerce</label><input id="upCom" required placeholder="Ex. : Boutique Awa, Supermarché du Plateau"></div>
       <div class="f"><label for="upMail">E-mail</label><input id="upMail" type="email" autocomplete="email" required></div>
       <div class="f"><label for="upPw">Mot de passe (8 caractères minimum)</label><input id="upPw" type="password" minlength="8" autocomplete="new-password" required></div>
-      <button class="pri" style="width:100%">Créer mon commerce : 30 jours d'essai gratuit</button>
+      <button class="pri" style="width:100%">Créer mon commerce : 7 jours d'essai gratuit</button>
     </form>
     <p id="mLogin" class="msg"></p>
+  </div></div>
+</div>
+
+<!-- ============ PREMIÈRE CONNEXION : CHOIX DU MOT DE PASSE ============ -->
+<div id="vPw" hidden>
+  <header><div class="band wrap"><div><h1>Commerce Pro</h1><p class="sub">Bienvenue ! Choisissez votre mot de passe</p></div></div></header>
+  <div class="band"><div class="login">
+    <p>Votre compte a été préparé par votre fournisseur avec un <b>mot de passe provisoire</b>. Choisissez maintenant votre propre mot de passe : vous serez <b>le seul à le connaître</b>.</p>
+    <form id="fPw" novalidate>
+      <div class="f"><label for="pw1">Nouveau mot de passe (8 caractères minimum)</label><input id="pw1" type="password" minlength="8" autocomplete="new-password" required></div>
+      <div class="f"><label for="pw2">Retapez le mot de passe</label><input id="pw2" type="password" minlength="8" autocomplete="new-password" required></div>
+      <label class="ck"><input type="checkbox" id="pwVoir">Afficher le mot de passe</label>
+      <button class="pri" style="width:100%">Enregistrer mon mot de passe</button>
+    </form>
+    <p class="msg" id="mPw" role="status"></p>
   </div></div>
 </div>
 
@@ -291,6 +306,15 @@ pre.recu{font:14px/1.45 ui-monospace,Consolas,monospace;background:var(--soft);p
   <!-- ADMIN -->
   <section class="band" data-s="admin" hidden><div class="wrap">
     <h2>Administration : clients de Commerce Pro</h2>
+    <div class="actions"><button class="pri" id="aNouvBtn">+ Nouveau client</button></div>
+    <form id="aNouv" hidden style="max-width:640px;margin-bottom:20px">
+      <h3>Créer le compte d'un client</h3>
+      <p class="mut">Le compte est créé avec un mot de passe provisoire. À sa première connexion, le client choisit son propre mot de passe. L'essai gratuit de 7 jours commence aujourd'hui.</p>
+      <div class="row2"><div class="f"><label for="anNom">Nom du client</label><input id="anNom" required></div><div class="f"><label for="anCom">Nom du commerce</label><input id="anCom" required></div></div>
+      <div class="row2"><div class="f"><label for="anMail">E-mail du client</label><input id="anMail" type="email" required></div><div class="f"><label for="anTel">WhatsApp (facultatif)</label><input id="anTel" inputmode="tel" placeholder="07 00 00 00 00"></div></div>
+      <div class="actions"><button class="pri" id="anGo">Créer le compte</button><button type="button" id="anAnnul">Annuler</button></div>
+    </form>
+    <div id="aNouvRes"></div>
     <div class="cards" id="aCards"></div>
     <div class="scroll" id="aTable"></div>
     <p id="mA" class="msg"></p>
@@ -299,7 +323,7 @@ pre.recu{font:14px/1.45 ui-monospace,Consolas,monospace;background:var(--soft);p
   <!-- AUCUN COMMERCE -->
   <section class="band" data-s="creer" hidden><div class="wrap login">
     <h2>Créer mon commerce</h2>
-    <p>Ce compte n'a pas encore de commerce dans Commerce Pro. Donnez-lui un nom pour commencer l'essai gratuit de 30 jours.</p>
+    <p>Ce compte n'a pas encore de commerce dans Commerce Pro. Donnez-lui un nom pour commencer l'essai gratuit de 7 jours.</p>
     <div class="f"><label for="nNom">Nom du commerce</label><input id="nNom"></div>
     <button class="pri" id="nGo">Créer</button><p id="mN" class="msg"></p>
   </div></section>

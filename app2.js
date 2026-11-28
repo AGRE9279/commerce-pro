@@ -208,18 +208,23 @@ function choose(id){
   renderComSel();abo=LS.get('cp-abo:'+cur.id,null);renderAbo();loadAbo();subscribe();loadAll();show(isOwner()||!['rapports','reglages'].includes(vue)?vue:'vendre');
 }
 async function startApp(user){
+  // première connexion d'un compte créé par le fournisseur : mot de passe à choisir
+  if(user.user_metadata?.doit_changer){$('#vLogin').hidden=true;$('#vApp').hidden=true;$('#vPw').hidden=false;$('#pw1').focus();return}
+  $('#vPw').hidden=true;
   me={id:user.id,nom:user.user_metadata?.nom||user.email};
   $('#vLogin').hidden=true;$('#vApp').hidden=false;
   sb.from('cp_formules').select('*').order('ordre').then(({data})=>{if(data){formules=data;LS.set('cp-formules',data)}});
-  sb.rpc('am_suis_admin').then(({data})=>{admin=!!data;$$('.adm').forEach(b=>b.hidden=!admin)});
-  try{await loadMembres()}catch(e){membres=LS.get('cp-membres:'+me.id,[])}
+  await Promise.all([
+    sb.rpc('am_suis_admin').then(({data})=>{admin=!!data;$$('.adm').forEach(b=>b.hidden=!admin)},()=>{}),
+    loadMembres().catch(()=>{membres=LS.get('cp-membres:'+me.id,[])})]);
   if(!membres.length){cur=null;$('#hNom').textContent='Commerce Pro';$('#hSub').textContent=me.nom;$$('.com').forEach(b=>b.hidden=true);
+    if(admin){$('#hSub').textContent=me.nom+' · Fournisseur';show('admin');return}
     if(user.email?.endsWith('@'+DOM_VENDEUR)){show('creer');$('#nGo').hidden=true;$('#nNom').hidden=true;say('Ce compte vendeur est désactivé ou n\'est rattaché à aucun commerce. Contactez le propriétaire.',1,'#mN')}
     else show('creer');return}
   $$('.com').forEach(b=>b.hidden=false);
   choose(LS.get('cp-cur',null));flush();
 }
-function showLogin(){if(chan){sb.removeChannel(chan);chan=null}cur=null;membres=[];$('#vApp').hidden=true;$('#vLogin').hidden=false}
+function showLogin(){if(chan){sb.removeChannel(chan);chan=null}cur=null;membres=[];$('#vApp').hidden=true;$('#vPw').hidden=true;$('#vLogin').hidden=false}
 
 /* ---------- événements ---------- */
 $('#segIn').onclick=()=>{$('#fIn').hidden=false;$('#fUp').hidden=true;$('#segIn').setAttribute('aria-pressed',true);$('#segUp').setAttribute('aria-pressed',false);say('',0,'#mLogin')};
@@ -307,6 +312,37 @@ $('#aTable').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.prol)ficheProlonger(aClients.find(c=>c.proprietaire===b.dataset.prol));
   else if(b.dataset.susp){const {error}=await sb.rpc('cp_admin_suspendre',{p:b.dataset.susp,s:b.dataset.s==='true'});if(error)say(errTxt(error),1,'#mA');loadAdmin()}};
 
+// première connexion : choix du mot de passe
+$('#pwVoir').onchange=e=>{for(const i of ['#pw1','#pw2'])$(i).type=e.target.checked?'text':'password'};
+$('#fPw').onsubmit=async e=>{e.preventDefault();
+  const p1=$('#pw1').value.trim(),p2=$('#pw2').value.trim();
+  if(!p1)return say('Tapez votre nouveau mot de passe.',1,'#mPw');
+  if(p1.length<8)return say('Le mot de passe doit avoir au moins 8 caractères.',1,'#mPw');
+  if(p1!==p2)return say('Les deux mots de passe ne sont pas identiques.',1,'#mPw');
+  say('Enregistrement…',0,'#mPw');
+  const {data,error}=await sb.auth.updateUser({password:p1,data:{doit_changer:false}});
+  if(error){const m=error.message||'';return say(/same|different/i.test(m)?'Choisissez un mot de passe différent du mot de passe provisoire.':/weak|least|character|short/i.test(m)?'Mot de passe trop simple : utilisez au moins 8 caractères, avec des lettres et des chiffres.':/session|jwt|expired|missing/i.test(m)?'La connexion a expiré : reconnectez-vous avec le mot de passe provisoire.':'Enregistrement impossible : '+errTxt(error),1,'#mPw')}
+  $('#fPw').reset();say('',0,'#mPw');startApp(data.user)};
+// administration : créer le compte d'un client (mot de passe provisoire)
+$('#aNouvBtn').onclick=()=>{$('#aNouv').hidden=false;$('#aNouvRes').innerHTML='';say('',0,'#mA');$('#anNom').focus()};
+$('#anAnnul').onclick=()=>{$('#aNouv').reset();$('#aNouv').hidden=true};
+$('#aNouv').onsubmit=async e=>{e.preventDefault();
+  const nom=$('#anNom').value.trim(),commerce=$('#anCom').value.trim(),email=$('#anMail').value.trim().toLowerCase(),tel=$('#anTel').value;
+  $('#anGo').disabled=true;say('Création du compte…',0,'#mA');
+  let r;try{r=await callFn({action:'admin_creer_client',nom,commerce,email,tel})}catch(err){$('#anGo').disabled=false;return say(errTxt(err),1,'#mA')}
+  $('#anGo').disabled=false;$('#aNouv').reset();$('#aNouv').hidden=true;say('',0,'#mA');
+  const lien=location.origin+location.pathname.replace(/index\.html$/,'');
+  const msg=`Bonjour ${nom}, votre compte Commerce Pro est prêt.\n\n1. Ouvrez l'appli : ${lien}\n2. Connectez-vous avec :\n   E-mail : ${r.email}\n   Mot de passe provisoire : ${r.motdepasse}\n3. L'appli vous demandera de choisir votre propre mot de passe.\n\n`+
+    (r.fin?`Votre essai gratuit court jusqu'au ${dateFr(r.fin)}. `:'')+`Je reste disponible pour vous aider à mettre vos produits et vos vendeurs.\n${me.nom}`;
+  $('#aNouvRes').innerHTML=`<div class="panier" style="position:static;margin:0 0 20px;max-width:640px"><h3 style="margin-top:0">Compte créé pour ${esc(nom)}</h3>
+    <p>E-mail : <b>${esc(r.email)}</b><br>Mot de passe provisoire : <b style="font-size:22px;letter-spacing:.05em">${esc(r.motdepasse)}</b></p>
+    <p class="mut">Notez-le ou envoyez-le maintenant : il ne sera plus affiché.</p>
+    <div class="actions" style="margin-bottom:0">${r.whatsapp?'<button class="wa" id="anWa">Envoyer par WhatsApp</button>':''}<button id="anCopie">Copier le message</button><button id="anMailBtn">E-mail</button></div></div>`;
+  if(r.whatsapp)$('#anWa').onclick=()=>open(waUrl(r.whatsapp,msg),'_blank');
+  $('#anCopie').onclick=async()=>{try{await navigator.clipboard.writeText(msg);say('Message copié : collez-le dans WhatsApp ou dans un SMS.',0,'#mA')}catch(_){say('Copie impossible : notez le mot de passe affiché.',1,'#mA')}};
+  $('#anMailBtn').onclick=()=>{location.href='mailto:'+r.email+'?subject='+encodeURIComponent('Votre compte Commerce Pro')+'&body='+encodeURIComponent(msg)};
+  loadAdmin()};
+
 /* ---------- démarrage ---------- */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   const avait=!!navigator.serviceWorker.controller;let recharge=false;
@@ -315,4 +351,4 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
 }
 sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')showLogin()});
 sb.auth.getSession().then(({data})=>{if(data.session)startApp(data.session.user);else showLogin()}).catch(()=>showLogin());
-setTimeout(()=>{if($('#vLogin').hidden&&$('#vApp').hidden)showLogin()},6000);
+setTimeout(()=>{if($('#vLogin').hidden&&$('#vApp').hidden&&$('#vPw').hidden)showLogin()},6000);
