@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Commerce Pro : guide du fournisseur</title>
+<style>
+@page{size:A4;margin:16mm 15mm 18mm}
+*{box-sizing:border-box}
+body{font-family:"Segoe UI",Arial,sans-serif;color:#1a1a1a;font-size:11.5pt;line-height:1.45;margin:0}
+.cover{height:255mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border-top:10px solid #f5b400;page-break-after:always}
+.cover img{width:150mm}
+.cover h1{font-size:30pt;color:#0d6e5a;margin:16mm 0 4mm}
+.cover p{font-size:14pt;color:#444;max-width:140mm;margin:0 auto}
+.cover .who{margin-top:14mm;font-size:12pt;background:#eef7f4;border-radius:8px;padding:5mm 8mm}
+h2{color:#fff;background:#0d6e5a;font-size:16pt;padding:3mm 5mm;border-left:8px solid #f5b400;margin:0 0 4mm;page-break-after:avoid}
+h3{color:#0d6e5a;font-size:13pt;margin:6mm 0 2mm;page-break-after:avoid}
+section{page-break-before:always}
+section.suite{page-break-before:auto;margin-top:8mm}
+ol,ul{padding-left:6mm;margin:1mm 0 3mm}li{margin:1mm 0}
+.btn{display:inline-block;background:#0d6e5a;color:#fff;border-radius:4px;padding:0 2mm;font-weight:600;font-size:10.5pt;white-space:nowrap}
+.tab{display:inline-block;border:1.5px solid #0d6e5a;color:#0d6e5a;border-radius:4px;padding:0 2mm;font-weight:600;font-size:10.5pt;white-space:nowrap}
+.box{border-radius:6px;padding:3mm 4mm;margin:3mm 0;page-break-inside:avoid}
+.astuce{background:#eef7f4;border-left:5px solid #0d6e5a}
+.attention{background:#fff6dc;border-left:5px solid #f5b400}
+table{border-collapse:collapse;width:100%;margin:2mm 0 4mm;font-size:10.5pt;page-break-inside:avoid}
+th,td{border:1px solid #cfd8d5;padding:2mm 3mm;text-align:left;vertical-align:top}
+th{background:#eef7f4;color:#0d6e5a}
+.toc{columns:2;font-size:12pt}.toc li{margin:2mm 0}
+.pied{text-align:center;color:#666;font-size:10pt;margin-top:10mm}
+</style></head><body>
+</head><body>
+
+<div class="cover">
+  <img src="../logo.jpg" alt="Commerce Pro">
+  <h1>Guide du fournisseur</h1>
+  <p>Gérer vos clients, leurs abonnements et vos encaissements.</p>
+  <p class="who">Document <b>interne</b>, pour l'administrateur de Commerce Pro.<br>Ne pas envoyer aux clients : pour eux, c'est le « Guide des utilisateurs ».</p>
+</div>
+
+<section style="page-break-before:auto">
+<h2>Sommaire</h2>
+<ol class="toc">
+<li>Votre compte</li>
+<li>Le tableau de bord</li>
+<li>Créer le compte d'un client</li>
+<li>Le client s'inscrit seul</li>
+<li>Encaisser un paiement (prolonger)</li>
+<li>Changer de formule</li>
+<li>Suspendre ou réactiver</li>
+<li>Fin d'abonnement : ce qui se passe</li>
+<li>Les formules</li>
+<li>Aider un client</li>
+<li>Vos documents et liens</li>
+<li>Votre routine conseillée</li>
+</ol>
+
+<h2 style="margin-top:8mm">1. Votre compte</h2>
+<ul>
+<li>Adresse de l'appli : <b>agre9279.github.io/commerce-pro</b></li>
+<li>Votre compte administrateur est le <b>même que pour Agence mobile Pro</b> (même e-mail, même mot de passe).</li>
+<li>Touchez <span class="btn">Se connecter</span> (pas « Créer mon commerce »), entrez votre e-mail et votre mot de passe.</li>
+<li>Vous arrivez directement sur l'onglet <span class="tab">Administration</span>. En haut, sous votre nom, il est écrit <b>« Fournisseur »</b>.</li>
+</ul>
+<div class="box attention">Ne donnez jamais votre mot de passe administrateur. Avec lui, on peut créer des comptes, prolonger des abonnements gratuitement et suspendre vos clients.</div>
+<div class="box astuce"><b>Confidentialité :</b> vous voyez vos clients, leurs abonnements et la date de leur dernière vente, mais <b>jamais</b> leurs ventes, leurs montants, leur stock ni leur bénéfice. Vous pouvez le leur dire : c'est un argument de confiance.</div>
+</section>
+
+<section>
+<h2>2. Le tableau de bord</h2>
+<p>En haut de l'onglet <span class="tab">Administration</span>, cinq cases de couleur :</p>
+<table>
+<tr><th>Case</th><th>Ce qu'elle compte</th></tr>
+<tr><td><b>Clients</b></td><td>Tous les comptes propriétaires, quel que soit leur état.</td></tr>
+<tr><td><b>En essai</b></td><td>Les clients dans leurs 7 jours d'essai gratuit. À contacter avant la fin !</td></tr>
+<tr><td><b>Payants actifs</b></td><td>Les clients qui ont payé et dont l'abonnement court encore.</td></tr>
+<tr><td><b>Revenu mensuel</b></td><td>La somme des prix mensuels des payants actifs : ce que vous encaissez par mois si tout le monde renouvelle.</td></tr>
+<tr><td><b>Expirés</b></td><td>Les clients dont la date de fin est passée. À relancer.</td></tr>
+</table>
+<p>En dessous, le tableau des clients :</p>
+<table>
+<tr><th>Colonne</th><th>Signification</th></tr>
+<tr><td>Client</td><td>Nom et e-mail du propriétaire.</td></tr>
+<tr><td>Commerces</td><td>Le ou les commerces qu'il gère.</td></tr>
+<tr><td>Formule</td><td>Essai, Petit, Moyen ou Grand commerce. « suspendu » s'affiche si vous l'avez suspendu.</td></tr>
+<tr><td>Fin</td><td>Date de fin de l'abonnement. <b>En rouge</b> si elle est passée.</td></tr>
+<tr><td>Vendeurs</td><td>Nombre de vendeurs actifs.</td></tr>
+<tr><td>Dernière vente</td><td>Date de sa dernière vente. Un client qui n'a rien vendu depuis longtemps a peut-être besoin d'aide, ou risque de ne pas renouveler.</td></tr>
+</table>
+<p>Au bout de chaque ligne : <span class="btn">Prolonger</span> et <span class="btn">Suspendre</span> (ou <span class="btn">Réactiver</span>).</p>
+</section>
+
+<section>
+<h2>3. Créer le compte d'un client</h2>
+<p>Utile quand vous installez l'appli chez le client, ou pour un client qui ne sait pas s'inscrire seul.</p>
+<ol>
+<li>Touchez <span class="btn">+ Nouveau client</span>.</li>
+<li>Remplissez : <b>Nom du client</b>, <b>Nom du commerce</b>, <b>E-mail du client</b>, et son <b>WhatsApp</b> (facultatif, mais conseillé).</li>
+<li>Touchez <span class="btn">Créer le compte</span>.</li>
+<li>L'appli affiche l'e-mail et un <b>mot de passe provisoire</b> de 10 caractères. Envoyez-les <b>tout de suite</b> :
+<ul>
+<li><span class="btn">Envoyer par WhatsApp</span> (si vous avez donné son numéro) : message déjà rédigé, avec le lien de l'appli ;</li>
+<li><span class="btn">Copier le message</span> : pour le coller où vous voulez (SMS…) ;</li>
+<li><span class="btn">E-mail</span> : ouvre votre messagerie avec le message prêt.</li>
+</ul></li>
+</ol>
+<div class="box attention">Le mot de passe provisoire <b>ne sera plus jamais affiché</b>. Si vous l'avez perdu avant de l'envoyer, voir la partie 10 « Aider un client ».</div>
+<p>À sa première connexion, le client est obligé de choisir son propre mot de passe. Son <b>essai gratuit de 7 jours</b> commence le jour de la création.</p>
+
+<h2 style="margin-top:8mm">4. Le client s'inscrit seul</h2>
+<p>Le client peut aussi ouvrir l'appli et toucher <span class="btn">Créer mon commerce</span>. Il apparaît alors automatiquement dans votre tableau, en <b>Essai</b>, avec 7 jours. Vous n'avez rien à faire, sauf le contacter avant la fin de l'essai.</p>
+</section>
+
+<section>
+<h2>5. Encaisser un paiement (prolonger)</h2>
+<p>Le client paie par <b>Wave au 07 77 35 15 17</b> et vous envoie la preuve par <b>WhatsApp au 05 95 95 58 03</b> (c'est ce qui est écrit dans son appli). Ensuite :</p>
+<ol>
+<li>Vérifiez que l'argent est bien arrivé sur votre compte Wave.</li>
+<li>Dans le tableau, touchez <span class="btn">Prolonger</span> sur la ligne du client.</li>
+<li>Choisissez la <b>Formule</b> et le nombre de <b>Mois</b>. Le <b>Montant reçu</b> se calcule tout seul : corrigez-le si le client a payé un autre montant.</li>
+<li><b>Moyen</b> : Wave (déjà rempli), Orange Money, espèces…</li>
+<li><b>Référence</b> : l'identifiant de la transaction (conseillé, utile en cas de litige).</li>
+<li>Touchez <span class="btn">Enregistrer le paiement</span>.</li>
+</ol>
+<p>Le message « Abonnement prolongé jusqu'au … » confirme. Le client voit sa nouvelle date dès qu'il rouvre l'appli.</p>
+<div class="box astuce"><b>Comment se calcule la nouvelle date ?</b> Les mois s'ajoutent à la <b>date de fin actuelle</b> : un client qui paie en avance ne perd aucun jour. Si l'abonnement était déjà expiré, les mois partent d'<b>aujourd'hui</b>.</div>
+<div class="box astuce">Chaque paiement est gardé dans l'historique (montant, moyen, référence, date). Demandez-moi un relevé quand vous en avez besoin.</div>
+
+<h2 style="margin-top:8mm">6. Changer de formule</h2>
+<p>Un client qui grandit (plus de vendeurs, un deuxième magasin) passe à la formule au-dessus : touchez <span class="btn">Prolonger</span>, choisissez la nouvelle <b>Formule</b>, et enregistrez le paiement. Les limites changent immédiatement.</p>
+<p>Si un client essaie de dépasser sa formule (un vendeur ou un commerce de trop), l'appli le bloque avec un message qui l'invite à changer de formule : il vous contactera.</p>
+</section>
+
+<section>
+<h2>7. Suspendre ou réactiver</h2>
+<p><span class="btn">Suspendre</span> bloque tout de suite les nouvelles saisies du client (ventes, dépenses…), même si son abonnement n'est pas fini. Il garde l'accès en lecture à ses données.</p>
+<p>À utiliser par exemple pour un paiement contesté ou un abus. <span class="btn">Réactiver</span> rétablit tout, sans changer la date de fin.</p>
+
+<h2 style="margin-top:8mm">8. Fin d'abonnement : ce qui se passe</h2>
+<table>
+<tr><th>Quand</th><th>Ce que voit le client</th></tr>
+<tr><td>5 jours avant la fin</td><td>Un bandeau jaune en haut de l'appli, avec un bouton <b>Renouveler</b>.</td></tr>
+<tr><td>Après la date de fin</td><td>Il ne peut plus enregistrer de nouvelles ventes, dépenses, etc. Il peut toujours <b>consulter</b> et <b>exporter</b> ses données : rien n'est perdu.</td></tr>
+<tr><td>Jusqu'à 2 jours après</td><td>Les ventes faites <b>hors ligne avant la date de fin</b> sont encore acceptées quand la connexion revient. Les ventes datées d'après la fin sont refusées.</td></tr>
+<tr><td>Dès votre prolongation</td><td>Tout se débloque.</td></tr>
+</table>
+
+<h2 style="margin-top:8mm">9. Les formules</h2>
+<table>
+<tr><th>Formule</th><th>Prix par mois</th><th>Commerces</th><th>Vendeurs</th></tr>
+<tr><td>Essai (7 jours)</td><td>Gratuit</td><td colspan="2">Toutes les fonctions ouvertes</td></tr>
+<tr><td>Petit commerce</td><td>3 000 F</td><td>1</td><td>1</td></tr>
+<tr><td>Moyen commerce</td><td>7 500 F</td><td>2</td><td>5</td></tr>
+<tr><td>Grand commerce</td><td>15 000 F</td><td>Illimité</td><td>Illimité</td></tr>
+</table>
+<p>Pour changer un prix, une limite ou la durée de l'essai, demandez-le-moi (Claude) : le changement est immédiat dans l'appli de tous les clients. Les abonnements déjà payés ne changent pas.</p>
+</section>
+
+<section>
+<h2>10. Aider un client</h2>
+<p><b>Un vendeur a oublié son code.</b><br>C'est le propriétaire qui règle ça : <span class="tab">Réglages</span>, partie Vendeurs, bouton <span class="btn">Nouveau code</span>.</p>
+<p><b>Le propriétaire a oublié son mot de passe (ou le provisoire a été perdu).</b><br>Demandez-moi de lui mettre un nouveau mot de passe provisoire, ou faites-le dans Supabase : <i>Authentication › Users</i>, cherchez son e-mail, puis « Send password recovery ».</p>
+<p><b>Le client ne voit pas sa nouvelle date après paiement.</b><br>Qu'il ferme complètement l'appli et la rouvre, avec internet.</p>
+<p><b>Le client a des ventes « en attente ».</b><br>Ce sont des ventes faites sans internet. Elles partent seules quand la connexion revient. Qu'il ne se déconnecte pas et ne vide pas son navigateur avant.</p>
+<p><b>Le client veut tout savoir.</b><br>Envoyez-lui le <b>Guide des utilisateurs</b> (partie 11).</p>
+
+<h2 style="margin-top:8mm">11. Vos documents et liens</h2>
+<p>Ils sont tous dans l'onglet <span class="tab">Administration</span>, encadré <b>Documents à télécharger</b>.</p>
+<table>
+<tr><th>Document</th><th>Pour qui</th><th>Lien</th></tr>
+<tr><td>L'appli</td><td>Clients</td><td>agre9279.github.io/commerce-pro</td></tr>
+<tr><td>Guide des utilisateurs (PDF)</td><td>Clients et vendeurs</td><td>agre9279.github.io/commerce-pro/Guide-utilisateurs.pdf</td></tr>
+<tr><td>Guide du fournisseur (PDF)</td><td>Vous seul</td><td>Ce document</td></tr>
+<tr><td>Logo haute qualité</td><td>Affiches, cartes de visite, WhatsApp</td><td>agre9279.github.io/commerce-pro/logo-hd.png</td></tr>
+</table>
+
+<h2 style="margin-top:8mm">12. Votre routine conseillée</h2>
+<ul>
+<li><b>Chaque jour</b> : ouvrez l'onglet Administration. Enregistrez les paiements reçus (<span class="btn">Prolonger</span>).</li>
+<li><b>Clients en essai</b> : appelez-les vers le 3<sup>e</sup> jour pour vérifier qu'ils ont mis leurs produits, puis le 6<sup>e</sup> jour pour proposer une formule.</li>
+<li><b>Dates de fin proches</b> : un message WhatsApp 2 ou 3 jours avant.</li>
+<li><b>Expirés</b> : relancez une fois, gentiment. Leurs données les attendent.</li>
+<li><b>« Dernière vente » ancienne</b> : un client qui n'utilise plus l'appli ne renouvellera pas. Proposez-lui de l'aide.</li>
+</ul>
+
+<div class="pied"><img src="../icon-192.png" alt="" style="width:18mm;vertical-align:middle"><br>Commerce Pro · Guide du fournisseur · document interne</div>
+</section>
+</body></html>

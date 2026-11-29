@@ -51,6 +51,10 @@ header .sub{color:#cfeee5;margin:2px 0 0;font-size:14px}
 .logoHead p{color:#0d6e5a;margin:6px 0 0;font-size:14px}
 .sym{width:44px;height:44px;border-radius:10px;background:#fff;padding:3px;flex:none}
 .hTit{display:flex;align-items:center;gap:12px}
+a{color:var(--brandT)}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-bottom:14px}
+.docs a{display:block;padding:12px 14px;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:6px;color:var(--ink);text-decoration:none;background:var(--soft)}
+.docs a:hover{border-color:var(--brand)}.docs small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
 header button{background:transparent;color:#fff;border-color:#fff}
 header select{background:#fff;color:#111;min-height:38px;width:auto;max-width:220px}
 .who{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
@@ -139,6 +143,7 @@ pre.recu{font:14px/1.45 ui-monospace,Consolas,monospace;background:var(--soft);p
       <button class="pri" style="width:100%">Créer mon commerce : 7 jours d'essai gratuit</button>
     </form>
     <p id="mLogin" class="msg"></p>
+    <p class="mut" style="text-align:center;margin-top:18px"><a href="Guide-utilisateurs.pdf" download>📄 Télécharger le mode d'emploi (PDF)</a></p>
   </div></div>
 </div>
 
@@ -306,6 +311,8 @@ pre.recu{font:14px/1.45 ui-monospace,Consolas,monospace;background:var(--soft);p
     </div>
     <h2 style="margin-top:28px">Mon abonnement</h2>
     <div id="gAbo"></div>
+    <h2 style="margin-top:28px">Aide</h2>
+    <p><a href="Guide-utilisateurs.pdf" download>📄 Télécharger le mode d'emploi (PDF)</a> : à garder dans le téléphone ou à envoyer à vos vendeurs.</p>
   </div></section>
 
   <!-- ADMIN -->
@@ -323,6 +330,14 @@ pre.recu{font:14px/1.45 ui-monospace,Consolas,monospace;background:var(--soft);p
     <div class="cards" id="aCards"></div>
     <div class="scroll" id="aTable"></div>
     <p id="mA" class="msg"></p>
+    <h2 style="margin-top:28px">Documents à télécharger</h2>
+    <div class="docs">
+      <a href="Guide-fournisseur.pdf" download><b>📘 Guide du fournisseur</b><small>Pour vous seul (PDF)</small></a>
+      <a href="Guide-utilisateurs.pdf" download><b>📄 Guide des utilisateurs</b><small>À envoyer aux clients (PDF)</small></a>
+      <a href="logo-hd.png" download="Commerce-Pro-logo.png"><b>🖼️ Logo haute qualité</b><small>Affiches, WhatsApp (PNG)</small></a>
+      <a href="icon-512.png" download="Commerce-Pro-icone.png"><b>🟩 Icône seule</b><small>Photo de profil (PNG)</small></a>
+    </div>
+    <p class="mut">Lien du guide à envoyer aux clients : <b id="aGuideLien"></b> <button class="sm" id="aGuideCopie">Copier</button></p>
   </div></section>
 
   <!-- AUCUN COMMERCE -->

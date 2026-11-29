@@ -29,4 +29,5 @@ DELETE / DROP refusés par execute_sql / apply_migration : préférer `create or
 
 ## Documents
 - Logo : `logo.jpg` (complet, écran de connexion), `symbole.png` (en-tête), `icon-192.png` / `icon-512.png` (symbole seul).
+- `Guide-fournisseur.pdf` : manuel interne de l'administrateur (source `docs/guide-fournisseur.html`, même méthode d'impression). `logo-hd.png` : logo original 2048 px. Tous sont téléchargeables depuis l'onglet Administration (encadré « Documents à télécharger ») ; le guide des clients aussi depuis l'écran de connexion et les Réglages.
 - `Guide-utilisateurs.pdf` : mode d'emploi des clients (propriétaires et vendeurs). Source : `docs/guide.html` ; régénérer avec Edge : `msedge --headless=new --no-pdf-header-footer --print-to-pdf=Guide-utilisateurs.pdf docs/guide.html`. Le mettre à jour quand l'appli change.

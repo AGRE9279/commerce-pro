@@ -352,3 +352,7 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
 sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')showLogin()});
 sb.auth.getSession().then(({data})=>{if(data.session)startApp(data.session.user);else showLogin()}).catch(()=>showLogin());
 setTimeout(()=>{if($('#vLogin').hidden&&$('#vApp').hidden&&$('#vPw').hidden)showLogin()},6000);
+
+/* ---------- documents (administration) ---------- */
+{const lien=new URL('Guide-utilisateurs.pdf',location.href).href;$('#aGuideLien').textContent=lien;
+ $('#aGuideCopie').onclick=async()=>{try{await navigator.clipboard.writeText(lien);$('#aGuideCopie').textContent='Copié ✓'}catch(e){prompt('Copiez le lien :',lien)}}}
