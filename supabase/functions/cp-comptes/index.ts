@@ -4,6 +4,8 @@ import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 // Comptes de l'appli Commerce Pro.
 // "inscription" : nouveau propriétaire + premier commerce (sans connexion).
 // "admin_creer_client" : le fournisseur (am_admins) crée un client avec un mot de passe provisoire.
+// "admin_supprimer_client" : le fournisseur supprime un client (commerces, vendeurs, abonnement) ;
+//   le compte de connexion n'est supprimé que s'il n'a plus rien dans Agence mobile Pro.
 // "creer_vendeur", "mot_de_passe", "activer" : réservées au propriétaire du commerce (jeton requis).
 
 const DOMAINE = "vendeurs.example.com";
@@ -26,6 +28,18 @@ function provisoire(): string {
   const a = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789";
   const r = crypto.getRandomValues(new Uint32Array(10));
   return Array.from(r, (x) => a[x % a.length]).join("");
+}
+
+// Supprime un compte de connexion seulement s'il n'a plus rien dans aucune des deux applis
+// (les comptes sont partagés avec Agence mobile Pro).
+async function supprimerSiVide(id: string): Promise<boolean> {
+  const liens: [string, string][] = [["am_admins", "user_id"], ["am_agences", "proprietaire"], ["am_membres", "user_id"], ["cp_commerces", "proprietaire"], ["cp_membres", "user_id"]];
+  for (const [t, c] of liens) {
+    const { count, error } = await admin.from(t).select(c, { count: "exact", head: true }).eq(c, id);
+    if (error || (count ?? 0) > 0) return false;
+  }
+  const { error } = await admin.auth.admin.deleteUser(id);
+  return !error;
 }
 
 Deno.serve(async (req) => {
@@ -68,6 +82,35 @@ Deno.serve(async (req) => {
     await admin.from("cp_membres").update({ nom }).eq("user_id", u.user.id).eq("commerce_id", c.id);
     const { data: ab } = await admin.from("cp_abonnements").select("fin").eq("proprietaire", u.user.id).maybeSingle();
     return rep({ ok: true, email, motdepasse: mdp, whatsapp: tel || null, fin: ab?.fin ?? null });
+  }
+
+  if (action === "admin_supprimer_client") {
+    const { data: ad } = await admin.from("am_admins").select("user_id").eq("user_id", moi.user.id).maybeSingle();
+    if (!ad) return erreur("Réservé au fournisseur de l'appli", 403);
+    const p = texte(b.proprietaire, 40);
+    if (!p) return erreur("Client manquant");
+    if (p === moi.user.id) return erreur("Vous ne pouvez pas supprimer votre propre compte");
+    const { data: estAdmin } = await admin.from("am_admins").select("user_id").eq("user_id", p).maybeSingle();
+    if (estAdmin) return erreur("Impossible de supprimer un compte administrateur");
+    const { data: coms, error: ec } = await admin.from("cp_commerces").select("id").eq("proprietaire", p);
+    if (ec) return erreur("Lecture impossible", 500);
+    const ids = (coms ?? []).map((x) => x.id);
+    const { data: abo } = await admin.from("cp_abonnements").select("proprietaire").eq("proprietaire", p).maybeSingle();
+    if (!ids.length && !abo) return erreur("Client introuvable dans Commerce Pro", 404);
+    let vendeurs: string[] = [];
+    if (ids.length) {
+      const { data: ms } = await admin.from("cp_membres").select("user_id").in("commerce_id", ids).neq("user_id", p);
+      vendeurs = [...new Set((ms ?? []).map((x) => x.user_id))];
+      // Le reste (produits, ventes, clients, dépenses, membres…) part en cascade
+      const { error } = await admin.from("cp_commerces").delete().eq("proprietaire", p);
+      if (error) return erreur("Suppression des commerces impossible", 500);
+    }
+    await admin.from("cp_paiements").delete().eq("proprietaire", p);
+    await admin.from("cp_abonnements").delete().eq("proprietaire", p);
+    let vendeursSupprimes = 0;
+    for (const v of vendeurs) if (await supprimerSiVide(v)) vendeursSupprimes++;
+    const compte = await supprimerSiVide(p);
+    return rep({ ok: true, commerces: ids.length, vendeurs: vendeursSupprimes, compte_supprime: compte });
   }
 
   const cid = texte(b.commerce_id, 40);

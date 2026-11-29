@@ -173,7 +173,7 @@ async function loadAdmin(){
   const act=aClients.filter(c=>!c.suspendu&&c.fin>=today()),pay=act.filter(c=>c.formule!=='essai');
   const mrr=pay.reduce((s,c)=>s+(formules.find(f=>f.code===c.formule)?.prix||0),0);
   $('#aCards').innerHTML=card('Clients',aClients.length,'#0d6e5a')+card('En essai',act.filter(c=>c.formule==='essai').length,'#b35c00')+card('Payants actifs',pay.length,'#0b8a4a')+card('Revenu mensuel',fmt(mrr)+' F','#5b3fb5')+card('Expirés',aClients.filter(c=>c.fin<today()).length,'#d7192f');
-  $('#aTable').innerHTML=`<table><thead><tr><th>Client</th><th>Commerces</th><th>Formule</th><th>Fin</th><th class="num">Vendeurs</th><th>Dernière vente</th><th></th></tr></thead><tbody>${aClients.map(c=>`<tr><td><b>${esc(c.nom)}</b><br><small class="mut">${esc(c.email)}</small></td><td>${esc(c.commerces)}</td><td>${esc(nomFormule(c.formule))}${c.suspendu?' <span class="st c">suspendu</span>':''}</td><td class="${c.fin<today()?'neg':''}">${dateFr(c.fin)}</td><td class="num">${c.vendeurs}</td><td>${c.derniere?dateFr(c.derniere):'—'}</td><td style="white-space:nowrap"><button class="sm pri" data-prol="${c.proprietaire}">Prolonger</button> <button class="sm" data-susp="${c.proprietaire}" data-s="${!c.suspendu}">${c.suspendu?'Réactiver':'Suspendre'}</button></td></tr>`).join('')}</tbody></table>`;
+  $('#aTable').innerHTML=`<table><thead><tr><th>Client</th><th>Commerces</th><th>Formule</th><th>Fin</th><th class="num">Vendeurs</th><th>Dernière vente</th><th></th></tr></thead><tbody>${aClients.map(c=>`<tr><td><b>${esc(c.nom)}</b><br><small class="mut">${esc(c.email)}</small></td><td>${esc(c.commerces)}</td><td>${esc(nomFormule(c.formule))}${c.suspendu?' <span class="st c">suspendu</span>':''}</td><td class="${c.fin<today()?'neg':''}">${dateFr(c.fin)}</td><td class="num">${c.vendeurs}</td><td>${c.derniere?dateFr(c.derniere):'—'}</td><td style="white-space:nowrap"><button class="sm pri" data-prol="${c.proprietaire}">Prolonger</button> <button class="sm" data-susp="${c.proprietaire}" data-s="${!c.suspendu}">${c.suspendu?'Réactiver':'Suspendre'}</button> <button class="sm red" data-del="${c.proprietaire}" title="Supprimer le client">🗑️ Supprimer</button></td></tr>`).join('')}</tbody></table>`;
 }
 function ficheProlonger(c){
   dlg('Prolonger : '+c.nom,`<form id="aF"><p class="mut">Fin actuelle : ${dateFr(c.fin)}. La prolongation part de cette date, ou d'aujourd'hui si elle est passée.</p>
@@ -310,7 +310,14 @@ $('#nGo').onclick=async()=>{const nom=$('#nNom').value.trim();if(!nom)return say
 // administration
 $('#aTable').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.prol)ficheProlonger(aClients.find(c=>c.proprietaire===b.dataset.prol));
-  else if(b.dataset.susp){const {error}=await sb.rpc('cp_admin_suspendre',{p:b.dataset.susp,s:b.dataset.s==='true'});if(error)say(errTxt(error),1,'#mA');loadAdmin()}};
+  else if(b.dataset.susp){const {error}=await sb.rpc('cp_admin_suspendre',{p:b.dataset.susp,s:b.dataset.s==='true'});if(error)say(errTxt(error),1,'#mA');loadAdmin()}
+  else if(b.dataset.del){const c=aClients.find(x=>x.proprietaire===b.dataset.del);if(!c)return;
+    const t=prompt(`Supprimer définitivement le client « ${c.nom} » (${c.email}) ?\n\nSeront effacés : son ou ses commerces (${c.commerces||'aucun'}), ses vendeurs, ses produits, ventes, clients, dépenses, son abonnement et l'historique de ses paiements.\nCette action est définitive.\n\nTapez SUPPRIMER pour confirmer :`);
+    if(t===null)return;if(t.trim().toUpperCase()!=='SUPPRIMER')return say('Suppression annulée : il fallait taper SUPPRIMER.',1,'#mA');
+    b.disabled=true;say('Suppression en cours…',0,'#mA');
+    try{const r=await callFn({action:'admin_supprimer_client',proprietaire:c.proprietaire});await loadAdmin();
+      say(`Client « ${c.nom} » supprimé.`+(r.compte_supprime?'':' Son compte de connexion est gardé, car il est aussi client d\'Agence mobile Pro.'),0,'#mA')}
+    catch(err){b.disabled=false;say('Suppression impossible : '+errTxt(err),1,'#mA')}}};
 
 // première connexion : choix du mot de passe
 $('#pwVoir').onchange=e=>{for(const i of ['#pw1','#pw2'])$(i).type=e.target.checked?'text':'password'};

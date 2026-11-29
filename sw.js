@@ -1,7 +1,7 @@
 // Service worker : l'appli s'ouvre même sans Internet.
 // Les appels au serveur (Supabase) ne passent jamais par le cache.
 // Incrémenter le numéro de CACHE à chaque mise à jour.
-const CACHE = 'commerce-pro-v4';
+const CACHE = 'commerce-pro-v5';
 const FILES = ['./', './index.html', './app.js', './app2.js', './supabase.js', './xlsx.full.min.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './logo.jpg', './symbole.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
