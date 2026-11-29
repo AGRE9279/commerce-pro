@@ -52,6 +52,16 @@ header .sub{color:#cfeee5;margin:2px 0 0;font-size:14px}
 .sym{width:44px;height:44px;border-radius:10px;background:#fff;padding:3px;flex:none}
 .hTit{display:flex;align-items:center;gap:12px}
 a{color:var(--brandT)}
+/* Tableau des clients (Administration) : une fiche par client sur téléphone */
+table.stk td.act{white-space:nowrap}
+@media (max-width:760px){
+  table.stk thead{display:none}
+  table.stk,table.stk tbody,table.stk tr{display:block;width:100%}
+  table.stk tr{border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:6px;padding:10px 12px;margin-bottom:12px;background:var(--soft)}
+  table.stk td{display:flex;gap:10px;border:0;padding:3px 0;text-align:left}
+  table.stk td[data-l]::before{content:attr(data-l);flex:0 0 120px;color:var(--mut);font-size:14px}
+  table.stk td.act{flex-wrap:wrap;gap:8px;padding-top:10px;white-space:normal}
+}
 .docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-bottom:14px}
 .docs a{display:block;padding:12px 14px;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:6px;color:var(--ink);text-decoration:none;background:var(--soft)}
 .docs a:hover{border-color:var(--brand)}.docs small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
